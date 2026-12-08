@@ -4,15 +4,18 @@
    ============================================================ */
 
 :root {
-  /* Palette */
-  --bg: #faf6ef;
-  --surface: #ffffff;
-  --ink: #1b1814;
-  --muted: #6d6357;
-  --accent: #6d1f2b;
-  --accent-ink: #ffffff;
-  --accent-soft: #b0664e;
-  --line: #e7ddcf;
+  color-scheme: dark;
+
+  /* Palette — notte: espresso profondo, oro antico, ossa di bue */
+  --bg: #15100f;
+  --surface: #1e1715;
+  --ink: #f4ece0;
+  --muted: #b7a996;
+  --accent: #c9a15a;
+  --accent-ink: #171110;
+  --accent-soft: #dcb877;
+  --oxblood: #7a2531;
+  --line: #302622;
 
   /* Tipografia */
   --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -175,8 +178,8 @@ p {
   width: 2.1rem;
   height: 2.1rem;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: 0.85rem;
   letter-spacing: 0.02em;
@@ -211,6 +214,11 @@ p {
 .hero {
   padding-block: clamp(4rem, 10vw, 8rem);
   border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(60rem 40rem at 85% -20%,
+      color-mix(in srgb, var(--oxblood) 60%, transparent), transparent 60%),
+    radial-gradient(40rem 30rem at 0% 130%,
+      color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%);
 }
 
 .hero h1 {
