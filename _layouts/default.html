@@ -8,5 +8,10 @@
       {{ content }}
     </main>
     {% include footer.html %}
+
+    {% if page.map %}
+    <script src="{{ '/assets/lib/leaflet/leaflet.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/map.js' | relative_url }}"></script>
+    {% endif %}
   </body>
 </html>

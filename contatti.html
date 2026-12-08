@@ -1,0 +1,60 @@
+---
+layout: default
+title: Contatti
+description: "Contatta Vineria Notturna: WhatsApp, telefono, email, indirizzo e orari."
+map: true
+---
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Dove trovarci</p>
+    <h1>Contatti</h1>
+    <p class="lead">Prenota un tavolo, chiedi informazioni o organizziamo insieme una degustazione.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="contact-actions">
+      {% assign wa_text = "Ciao! Vorrei informazioni o prenotare un tavolo." %}
+      <a class="btn btn--block"
+         href="https://wa.me/{{ site.data.site.contact.whatsapp }}?text={{ wa_text | url_encode | replace: '+', '%20' }}"
+         target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+      <a class="btn btn--ghost btn--block"
+         href="tel:{{ site.data.site.contact.phone_link }}">Chiama {{ site.data.site.contact.phone }}</a>
+      <a class="btn btn--ghost btn--block"
+         href="mailto:{{ site.data.site.contact.email }}">{{ site.data.site.contact.email }}</a>
+    </div>
+
+    <div class="contact-info">
+      <div class="info-card">
+        <h3>Indirizzo</h3>
+        <p>
+          {{ site.data.site.contact.address.street }}<br>
+          {{ site.data.site.contact.address.zip }} {{ site.data.site.contact.address.city }}{% if site.data.site.contact.address.province %} ({{ site.data.site.contact.address.province }}){% endif %}<br>
+          {{ site.data.site.contact.address.country }}
+        </p>
+        <p class="info-link">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query={{ site.data.site.contact.address.maps_query | url_encode }}"
+             target="_blank" rel="noopener">Apri in Google Maps →</a>
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>Orari</h3>
+        <ul class="hours">
+          {% for h in site.data.site.hours %}
+          <li><span>{{ h.day }}</span><span>{{ h.time }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Come raggiungerci</h2>
+    {% include map.html %}
+  </div>
+</section>

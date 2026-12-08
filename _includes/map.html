@@ -1,0 +1,15 @@
+<div
+  id="map"
+  class="map"
+  role="region"
+  aria-label="Mappa della posizione di {{ site.title }}"
+  data-lat="{{ site.data.site.contact.geo.lat }}"
+  data-lng="{{ site.data.site.contact.geo.lng }}"
+  data-name="{{ site.title }}"
+  data-address="{{ site.data.site.contact.address.street }}, {{ site.data.site.contact.address.zip }} {{ site.data.site.contact.address.city }}"
+  data-zoom="16"
+></div>
+<p class="map-fallback">
+  <a href="https://www.openstreetmap.org/?mlat={{ site.data.site.contact.geo.lat }}&amp;mlon={{ site.data.site.contact.geo.lng }}#map=16/{{ site.data.site.contact.geo.lat }}/{{ site.data.site.contact.geo.lng }}"
+     target="_blank" rel="noopener">Apri la mappa su OpenStreetMap</a>
+</p>

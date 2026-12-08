@@ -740,3 +740,58 @@ p {
     padding: var(--s2);
   }
 }
+
+/* Contatti */
+.contact-grid {
+  display: grid;
+  gap: var(--s4);
+}
+
+@media (min-width: 52rem) {
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  max-width: 22rem;
+}
+
+.contact-info {
+  display: grid;
+  gap: var(--s3);
+}
+
+.btn--block {
+  width: 100%;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.info-link {
+  margin-top: var(--s2);
+}
+
+.map {
+  position: relative;
+  z-index: 0;
+  height: clamp(18rem, 50vw, 26rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Tinta scura per le tessere OSM (la mappa base è chiara) */
+.map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.85);
+}
+
+.map-fallback {
+  margin-top: var(--s2);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
