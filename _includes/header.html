@@ -1,7 +1,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <span class="brand-mark" aria-hidden="true">VN</span>
+      <span class="brand-mark" aria-hidden="true">{{ site.data.site.brand.short | default: 'VN' }}</span>
       <span class="brand-name">{{ site.title }}</span>
     </a>
 

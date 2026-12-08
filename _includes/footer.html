@@ -1,5 +1,36 @@
 <footer class="site-footer">
-  <div class="container footer-inner">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <p class="footer-title">{{ site.title }}</p>
+      <p>
+        {{ site.data.site.contact.address.street }}<br>
+        {{ site.data.site.contact.address.zip }} {{ site.data.site.contact.address.city }}
+      </p>
+    </div>
+
+    <div>
+      <p class="footer-label">Orari</p>
+      <ul class="footer-hours">
+        {% for h in site.data.site.hours %}
+        <li><span>{{ h.day }}</span><span>{{ h.time }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-label">Seguici</p>
+      <ul class="social-list">
+        {% if site.data.site.socials.instagram %}
+        <li><a href="{{ site.data.site.socials.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+        {% endif %}
+        {% if site.data.site.socials.facebook %}
+        <li><a href="{{ site.data.site.socials.facebook }}" target="_blank" rel="noopener">Facebook</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
     <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</p>
     <p class="footer-note">Sito dimostrativo · contenuti di esempio</p>
   </div>

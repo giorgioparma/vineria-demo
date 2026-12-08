@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────────────────────
+# Dati dell'attività — modifica qui per aggiornare il sito.
+# Contatti, indirizzo, orari, social e coordinate della mappa.
+# ─────────────────────────────────────────────────────────────
+
+brand:
+  short: "VN"
+
+contact:
+  phone: "+39 02 1234 5678"
+  phone_link: "+390212345678"
+  whatsapp: "393331234567"          # solo cifre, con prefisso internazionale
+  email: "ciao@vineria-notturna.it"
+  address:
+    street: "Via Fittizia 12"
+    zip: "20121"
+    city: "Milano"
+    province: "MI"
+    country: "Italia"
+    maps_query: "Via Fittizia 12, 20121 Milano"
+  geo:
+    lat: 45.4722
+    lng: 9.1881
+
+hours:
+  - day: "Lunedì"
+    time: "Chiuso"
+  - day: "Martedì – Giovedì"
+    time: "18:00 – 01:00"
+  - day: "Venerdì – Sabato"
+    time: "18:00 – 02:00"
+  - day: "Domenica"
+    time: "18:00 – 24:00"
+
+socials:
+  instagram: "https://www.instagram.com/vineria.notturna"
+  facebook: "https://www.facebook.com/vineria.notturna"

@@ -1,0 +1,72 @@
+---
+layout: default
+title: Home
+description: "Vineria Notturna — wine bar e cocktail nel cuore di Milano. Menu, eventi e contatti."
+---
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">{{ site.tagline }}</p>
+    <h1>{{ site.title }}</h1>
+    <p class="lead">Cocktail d'autore, vini selezionati e serate da ricordare, nel cuore di Milano.</p>
+    <p class="hero-actions">
+      <a class="btn" href="{{ '/menu/' | relative_url }}">Scopri il menu</a>
+      <a class="btn btn--ghost" href="{{ '/contatti/' | relative_url }}">Dove trovarci</a>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-grid">
+    <div>
+      <p class="eyebrow">La nostra filosofia</p>
+      <h2>Vino, cocktail e notti milanesi</h2>
+    </div>
+    <div class="about-body">
+      <p>Nel cuore di Milano, Vineria Notturna unisce una selezione curata di vini artigianali a cocktail d'autore, in un ambiente intimo e senza fretta.</p>
+      <p>Che sia un brindisi veloce o una serata intera, troverai sempre qualcuno pronto a consigliarti il bicchiere giusto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container info-grid">
+    <div class="info-card">
+      <h3>Dove siamo</h3>
+      <p>
+        {{ site.data.site.contact.address.street }}<br>
+        {{ site.data.site.contact.address.zip }} {{ site.data.site.contact.address.city }}{% if site.data.site.contact.address.province %} ({{ site.data.site.contact.address.province }}){% endif %}
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>Orari</h3>
+      <ul class="hours">
+        {% for h in site.data.site.hours %}
+        <li><span>{{ h.day }}</span><span>{{ h.time }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>Seguici</h3>
+      <ul class="social-list">
+        {% if site.data.site.socials.instagram %}
+        <li><a href="{{ site.data.site.socials.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+        {% endif %}
+        {% if site.data.site.socials.facebook %}
+        <li><a href="{{ site.data.site.socials.facebook }}" target="_blank" rel="noopener">Facebook</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta-inner">
+    <p class="eyebrow">Prenotazioni</p>
+    <h2>Ti aspettiamo</h2>
+    <p class="lead">Scrivici per prenotare un tavolo o per organizzare una degustazione.</p>
+    <p><a class="btn" href="{{ '/contatti/' | relative_url }}">Contattaci</a></p>
+  </div>
+</section>
