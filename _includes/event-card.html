@@ -1,0 +1,19 @@
+{% assign month_index = include.event.date | date: '%m' | plus: 0 | minus: 1 %}
+{% assign months = 'Gen,Feb,Mar,Apr,Mag,Giu,Lug,Ago,Set,Ott,Nov,Dic' | split: ',' %}
+<article class="event-card">
+  <div class="event-date" aria-hidden="true">
+    <span class="event-day">{{ include.event.date | date: '%d' }}</span>
+    <span class="event-month">{{ months[month_index] }}</span>
+  </div>
+  <div class="event-body">
+    <h3 class="event-title">
+      <a href="{{ include.event.url | relative_url }}">{{ include.event.title }}</a>
+    </h3>
+    <p class="event-meta">
+      <time datetime="{{ include.event.date | date_to_xmlschema }}">{{ include.event.date | date: '%d/%m/%Y' }} · {{ include.event.date | date: '%H:%M' }}</time>
+      {% if include.event.price %} · {{ include.event.price }}{% endif %}
+      {% if include.event.sold_out %} · <span class="sold-out">Sold out</span>{% endif %}
+    </p>
+    {% if include.event.summary %}<p class="event-summary">{{ include.event.summary }}</p>{% endif %}
+  </div>
+</article>

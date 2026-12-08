@@ -1,0 +1,71 @@
+---
+layout: default
+title: Eventi
+description: "Eventi e serate a tema da Vineria Notturna: degustazioni, musica e cocktail."
+---
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">In agenda</p>
+    <h1>Eventi</h1>
+    <p class="lead">Degustazioni, serate a tema e musica dal vivo. Prenotazione consigliata.</p>
+  </div>
+</section>
+
+{% assign now_ts = site.time | date: '%s' | plus: 0 %}
+{% assign events_sorted = site.events | sort: 'date' %}
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Prossimi eventi</h2>
+
+    {% assign upcoming_count = 0 %}
+    {% for event in events_sorted %}
+      {% assign event_ts = event.date | date: '%s' | plus: 0 %}
+      {% if event_ts >= now_ts %}
+        {% assign upcoming_count = upcoming_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+
+    {% if upcoming_count > 0 %}
+    <div class="event-list">
+      {% for event in events_sorted %}
+        {% assign event_ts = event.date | date: '%s' | plus: 0 %}
+        {% if event_ts >= now_ts %}
+          {% include event-card.html event=event %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="menu-note">Nessun evento in programma al momento.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Eventi passati</h2>
+
+    {% assign past_events = events_sorted | reverse %}
+    {% assign past_count = 0 %}
+    {% for event in past_events %}
+      {% assign event_ts = event.date | date: '%s' | plus: 0 %}
+      {% if event_ts < now_ts %}
+        {% assign past_count = past_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+
+    {% if past_count > 0 %}
+    <div class="event-list">
+      {% for event in past_events %}
+        {% assign event_ts = event.date | date: '%s' | plus: 0 %}
+        {% if event_ts < now_ts %}
+          {% include event-card.html event=event %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="menu-note">Ancora nessun evento passato.</p>
+    {% endif %}
+  </div>
+</section>

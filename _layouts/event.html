@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article class="event-page">
+  <div class="container">
+    <p class="eyebrow">Evento</p>
+    <h1>{{ page.title }}</h1>
+
+    <p class="event-meta event-meta--lg">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d/%m/%Y' }} · {{ page.date | date: '%H:%M' }}</time>
+      {% if page.price %} · {{ page.price }}{% endif %}
+      {% if page.sold_out %} · <span class="sold-out">Sold out</span>{% endif %}
+    </p>
+
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    {% unless page.sold_out %}
+    <p class="event-actions"><a class="btn" href="{{ '/contatti/' | relative_url }}">Prenota / informazioni</a></p>
+    {% endunless %}
+    <p class="event-actions"><a class="btn btn--ghost" href="{{ '/eventi/' | relative_url }}">← Tutti gli eventi</a></p>
+  </div>
+</article>

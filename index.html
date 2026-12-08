@@ -63,6 +63,31 @@ description: "Vineria Notturna — wine bar e cocktail nel cuore di Milano. Menu
 </section>
 
 <section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">In agenda</p>
+      <h2>Prossimi eventi</h2>
+    </div>
+
+    {% assign now_ts = site.time | date: '%s' | plus: 0 %}
+    {% assign events_sorted = site.events | sort: 'date' %}
+    {% assign event_count = 0 %}
+    <div class="event-list">
+      {% for event in events_sorted %}
+        {% assign event_ts = event.date | date: '%s' | plus: 0 %}
+        {% if event_ts >= now_ts and event_count < 3 %}
+          {% include event-card.html event=event %}
+          {% assign event_count = event_count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if event_count == 0 %}<p class="menu-note">Nessun evento in programma al momento.</p>{% endif %}
+
+    <p class="section-actions"><a class="btn btn--ghost" href="{{ '/eventi/' | relative_url }}">Tutti gli eventi</a></p>
+  </div>
+</section>
+
+<section class="section">
   <div class="container cta-inner">
     <p class="eyebrow">Prenotazioni</p>
     <h2>Ti aspettiamo</h2>

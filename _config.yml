@@ -17,9 +17,16 @@ timezone: Europe/Rome
 url: ""
 baseurl: ""
 
+# Collezioni
+collections:
+  events:
+    output: true
+    permalink: /eventi/:name/
+
 # Build
 markdown: kramdown
 permalink: pretty
+future: true
 
 # File da non pubblicare
 exclude:
