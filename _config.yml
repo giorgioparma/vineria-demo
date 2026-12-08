@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────────────────────
+# Vineria Notturna — configurazione del sito
+# url e baseurl vengono iniettati automaticamente dalla GitHub
+# Action (.github/workflows/pages.yml) in fase di build.
+# In locale: `bundle exec jekyll serve --baseurl ""`
+# ─────────────────────────────────────────────────────────────
+
+title: "Vineria Notturna"
+tagline: "Wine bar e cocktail a Milano"
+description: >-
+  Vineria Notturna è un wine bar nel cuore di Milano: cocktail d'autore,
+  una selezione curata di vini e serate a tema.
+lang: it
+timezone: Europe/Rome
+
+# Lasciare vuoti: la build CI li imposta da sola.
+url: ""
+baseurl: ""
+
+# Build
+markdown: kramdown
+permalink: pretty
+
+# File da non pubblicare
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - node_modules
+  - _config.ci.yml
