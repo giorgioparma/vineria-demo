@@ -239,6 +239,45 @@ p {
   margin-top: var(--s4);
 }
 
+/* Hero con fotografia */
+.hero--photo {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(28rem, 72vh, 42rem);
+  overflow: hidden;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+.hero--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 78%, transparent) 42%,
+      color-mix(in srgb, var(--bg) 20%, transparent) 100%),
+    linear-gradient(0deg,
+      color-mix(in srgb, var(--bg) 70%, transparent) 0%,
+      transparent 45%);
+}
+
+.hero-inner {
+  position: relative;
+}
+
 /* Sezioni */
 .section {
   padding-block: clamp(3.5rem, 8vw, 6rem);
@@ -267,6 +306,52 @@ p {
 
 .about-body p:last-child {
   margin-bottom: 0;
+}
+
+/* Galleria atmosfera */
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+
+.gallery li {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gallery-feature img {
+  aspect-ratio: 16 / 10;
+}
+
+.gallery li:hover img {
+  transform: scale(1.03);
+}
+
+@media (min-width: 40rem) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-feature {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-feature img {
+    aspect-ratio: 21 / 9;
+  }
 }
 
 .info-grid {
@@ -478,6 +563,21 @@ p {
 
   .hero-actions .btn {
     justify-content: center;
+  }
+
+  .hero--photo {
+    min-height: clamp(26rem, 82vh, 34rem);
+  }
+
+  .hero-media {
+    object-position: 65% 50%;
+  }
+
+  .hero--photo::after {
+    background: linear-gradient(0deg,
+      color-mix(in srgb, var(--bg) 96%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 74%, transparent) 58%,
+      color-mix(in srgb, var(--bg) 32%, transparent) 100%);
   }
 }
 
@@ -706,6 +806,32 @@ p {
   font-size: 0.92rem;
 }
 
+.event-thumb {
+  flex: 0 0 6rem;
+  width: 6rem;
+}
+
+.event-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.event-figure {
+  max-width: 46rem;
+  margin: 0 0 var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.event-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .sold-out {
   color: var(--accent-soft);
   font-weight: 600;
@@ -738,6 +864,10 @@ p {
   .event-card {
     gap: var(--s2);
     padding: var(--s2);
+  }
+
+  .event-thumb {
+    display: none;
   }
 }
 

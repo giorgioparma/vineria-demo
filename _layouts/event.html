@@ -14,6 +14,16 @@ layout: default
 
     {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
 
+    {% if page.image %}
+    <figure class="event-figure">
+      {% include picture.html
+         src=page.image
+         alt=page.title
+         sizes="(max-width: 46rem) 100vw, 46rem"
+         loading="lazy" %}
+    </figure>
+    {% endif %}
+
     <div class="prose">
       {{ content }}
     </div>

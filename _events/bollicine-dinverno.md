@@ -4,6 +4,7 @@ title: "Degustazione: Bollicine d'inverno"
 date: 2027-01-10 19:30:00 +0100
 price: "35 €"
 summary: "Quattro bollicine italiane a confronto, con abbinamenti."
+image: /assets/img/photos/wine-pour
 ---
 
 Un percorso guidato tra Franciacorta, Prosecco e altre sorprese.

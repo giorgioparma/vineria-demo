@@ -16,4 +16,14 @@
     </p>
     {% if include.event.summary %}<p class="event-summary">{{ include.event.summary }}</p>{% endif %}
   </div>
+  {% if include.event.image %}
+  <span class="event-thumb">
+    {% include picture.html
+       src=include.event.image
+       alt=""
+       widths="240,480"
+       sizes="96px"
+       loading="lazy" %}
+  </span>
+  {% endif %}
 </article>

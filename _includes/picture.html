@@ -1,0 +1,24 @@
+{%- comment -%}
+  Immagine WebP responsive.
+  Uso: {% include picture.html src="/assets/img/photos/nome" alt="..." widths="480,800,1200" sizes="100vw" loading="lazy" %}
+  Le varianti sono file `nome-480.webp`, `nome-800.webp`, ...
+{%- endcomment -%}
+{%- assign base = include.src | relative_url -%}
+{%- assign widths = include.widths | default: "480,800,1200" | split: "," -%}
+{%- assign default_w = widths[1] | default: widths[0] | strip -%}
+{%- assign srcset = "" -%}
+{%- for w in widths -%}
+  {%- assign ws = w | strip -%}
+  {%- assign srcset = srcset | append: base | append: "-" | append: ws | append: ".webp " | append: ws | append: "w" -%}
+  {%- unless forloop.last -%}{%- assign srcset = srcset | append: ", " -%}{%- endunless -%}
+{%- endfor -%}
+<img src="{{ base }}-{{ default_w }}.webp"
+     srcset="{{ srcset }}"
+     sizes="{{ include.sizes | default: '100vw' }}"
+     width="{{ include.width | default: 1376 }}"
+     height="{{ include.height | default: 768 }}"
+     alt="{{ include.alt }}"
+     decoding="async"
+     {% if include.loading %}loading="{{ include.loading }}"{% endif %}
+     {% if include.priority %}fetchpriority="{{ include.priority }}"{% endif %}
+     {% if include.class %}class="{{ include.class }}"{% endif %}>

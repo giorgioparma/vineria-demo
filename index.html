@@ -4,8 +4,15 @@ title: Home
 description: "Vineria Notturna — wine bar e cocktail nel cuore di Milano. Menu, eventi e contatti."
 ---
 
-<section class="hero">
-  <div class="container">
+<section class="hero hero--photo">
+  {% include picture.html
+     src="/assets/img/photos/hero-interior"
+     alt=""
+     widths="640,960,1280,1376"
+     sizes="100vw"
+     priority="high"
+     class="hero-media" %}
+  <div class="container hero-inner">
     <p class="eyebrow">{{ site.tagline }}</p>
     <h1>{{ site.title }}</h1>
     <p class="lead">Cocktail d'autore, vini selezionati e serate da ricordare, nel cuore di Milano.</p>
@@ -26,6 +33,53 @@ description: "Vineria Notturna — wine bar e cocktail nel cuore di Milano. Menu
       <p>Nel cuore di Milano, Vineria Notturna unisce una selezione curata di vini artigianali a cocktail d'autore, in un ambiente intimo e senza fretta.</p>
       <p>Che sia un brindisi veloce o una serata intera, troverai sempre qualcuno pronto a consigliarti il bicchiere giusto.</p>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">L'atmosfera</p>
+      <h2>Un posto, mille sere</h2>
+    </div>
+
+    <ul class="gallery">
+      <li class="gallery-feature">
+        {% include picture.html
+           src="/assets/img/photos/wine-shelves"
+           alt="Scaffali di bottiglie di vino illuminati a lume di candela"
+           sizes="(max-width: 40rem) 100vw, 64vw"
+           loading="lazy" %}
+      </li>
+      <li>
+        {% include picture.html
+           src="/assets/img/photos/cocktail-negroni"
+           alt="Negroni servito con ghiaccio e scorza d'arancia"
+           sizes="(max-width: 40rem) 100vw, 30vw"
+           loading="lazy" %}
+      </li>
+      <li>
+        {% include picture.html
+           src="/assets/img/photos/wine-pour"
+           alt="Vino rosso versato in un calice"
+           sizes="(max-width: 40rem) 100vw, 30vw"
+           loading="lazy" %}
+      </li>
+      <li>
+        {% include picture.html
+           src="/assets/img/photos/aperitivo-table"
+           alt="Tavolo con olive, focaccia e un calice di vino bianco"
+           sizes="(max-width: 40rem) 100vw, 30vw"
+           loading="lazy" %}
+      </li>
+      <li>
+        {% include picture.html
+           src="/assets/img/photos/bar-detail"
+           alt="Cavatappi in ottone e calice di vino sul bancone"
+           sizes="(max-width: 40rem) 100vw, 30vw"
+           loading="lazy" %}
+      </li>
+    </ul>
   </div>
 </section>
 
