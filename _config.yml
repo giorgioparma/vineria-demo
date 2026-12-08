@@ -48,6 +48,8 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - DOCS.md
+  - LICENSE
   - vendor
   - node_modules
   - _config.ci.yml
