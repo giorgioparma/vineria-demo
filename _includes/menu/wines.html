@@ -1,0 +1,27 @@
+{% for group in include.menu %}
+<section class="menu-group">
+  <div class="menu-group-head">
+    <h3>{{ group.section }}</h3>
+    {% if group.note %}<p class="menu-note">{{ group.note }}</p>{% endif %}
+  </div>
+
+  <ul class="menu-items">
+    {% for item in group.items %}
+    <li class="menu-item menu-item--wine">
+      <div class="menu-item-main">
+        <p class="menu-item-name">
+          {{ item.name }}{% if item.vintage %}<span class="vintage">{{ item.vintage }}</span>{% endif %}
+        </p>
+        <p class="menu-item-desc">
+          {% if item.producer %}{{ item.producer }}{% endif %}{% if item.region %} · {{ item.region }}{% endif %}{% if item.grape %} · {{ item.grape }}{% endif %}
+        </p>
+      </div>
+      <div class="menu-prices">
+        {% if item.glass %}<span><span class="price-label">Calice</span>{{ item.glass }}&nbsp;€</span>{% endif %}
+        {% if item.bottle %}<span><span class="price-label">Bottiglia</span>{{ item.bottle }}&nbsp;€</span>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

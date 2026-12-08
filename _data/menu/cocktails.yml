@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────────────────────
+# Menu — Cocktail
+# Aggiungi/rimuovi categorie e voci liberamente.
+# Campi: name, description, price, tags (opzionali)
+# ─────────────────────────────────────────────────────────────
+
+- category: "Signature"
+  note: "I nostri cocktail d'autore"
+  items:
+    - name: "Negroni Sbagliato"
+      description: "Campari, vermouth rosso, prosecco"
+      price: 12
+      tags: ["signature"]
+    - name: "Notturna"
+      description: "Gin, mirtillo, limone, soda"
+      price: 13
+      tags: ["signature", "novità"]
+    - name: "Boulevardier"
+      description: "Bourbon, Campari, vermouth rosso"
+      price: 12
+
+- category: "Classici"
+  items:
+    - name: "Negroni"
+      description: "Gin, Campari, vermouth rosso"
+      price: 10
+    - name: "Americano"
+      description: "Campari, vermouth rosso, soda"
+      price: 9
+    - name: "Spritz"
+      description: "Select, prosecco, soda, oliva"
+      price: 8
+    - name: "Moscow Mule"
+      description: "Vodka, lime, ginger beer"
+      price: 9
+
+- category: "Analcolici"
+  note: "Senza alcol, stesso carattere"
+  items:
+    - name: "Giardino"
+      description: "Cetriolo, lime, basilico, tonica"
+      price: 8
+      tags: ["alcohol-free"]
+    - name: "Amaro Zero"
+      description: "Bitter analcolico, arancia, soda"
+      price: 8
+      tags: ["alcohol-free"]

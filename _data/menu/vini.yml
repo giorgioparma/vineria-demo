@@ -1,0 +1,95 @@
+# ─────────────────────────────────────────────────────────────
+# Menu — Vini
+# Campi per voce: name, producer, region, grape, vintage,
+# glass (prezzo al calice), bottle (prezzo bottiglia).
+# glass/bottle sono opzionali.
+# ─────────────────────────────────────────────────────────────
+
+- section: "Bollicine"
+  items:
+    - name: "Franciacorta Brut"
+      producer: "Cantina Aurora"
+      region: "Lombardia"
+      grape: "Chardonnay, Pinot Nero"
+      vintage: 2019
+      glass: 8
+      bottle: 38
+    - name: "Prosecco Superiore"
+      producer: "Colline Verdi"
+      region: "Veneto"
+      grape: "Glera"
+      vintage: 2022
+      glass: 6
+      bottle: 26
+
+- section: "Bianchi"
+  items:
+    - name: "Gavi"
+      producer: "Tenuta Belvedere"
+      region: "Piemonte"
+      grape: "Cortese"
+      vintage: 2022
+      glass: 7
+      bottle: 30
+    - name: "Vermentino"
+      producer: "Cantina del Mare"
+      region: "Sardegna"
+      grape: "Vermentino"
+      vintage: 2023
+      glass: 6
+      bottle: 28
+    - name: "Ribolla Gialla"
+      producer: "Vigne di Collio"
+      region: "Friuli-Venezia Giulia"
+      grape: "Ribolla Gialla"
+      vintage: 2022
+      glass: 8
+      bottle: 34
+
+- section: "Rossi"
+  items:
+    - name: "Barolo"
+      producer: "Cascina Notte"
+      region: "Piemonte"
+      grape: "Nebbiolo"
+      vintage: 2018
+      glass: 12
+      bottle: 58
+    - name: "Chianti Classico"
+      producer: "Podere Antico"
+      region: "Toscana"
+      grape: "Sangiovese"
+      vintage: 2020
+      glass: 8
+      bottle: 36
+    - name: "Etna Rosso"
+      producer: "Vigne dell'Etna"
+      region: "Sicilia"
+      grape: "Nerello Mascalese"
+      vintage: 2021
+      glass: 9
+      bottle: 42
+    - name: "Valpolicella Ripasso"
+      producer: "Corte Verona"
+      region: "Veneto"
+      grape: "Corvina, Rondinella"
+      vintage: 2020
+      glass: 7
+      bottle: 32
+
+- section: "Dolci"
+  items:
+    - name: "Moscato d'Asti"
+      producer: "Colline Dolci"
+      region: "Piemonte"
+      grape: "Moscato"
+      vintage: 2023
+      glass: 6
+      bottle: 24
+    - name: "Passito di Pantelleria"
+      producer: "Isola Nera"
+      region: "Sicilia"
+      grape: "Zibibbo"
+      vintage: 2019
+      glass: 7
+      bottle: 30

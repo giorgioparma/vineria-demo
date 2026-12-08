@@ -1,0 +1,33 @@
+---
+layout: default
+title: Menu
+description: "Il menu di Vineria Notturna: cocktail d'autore e una selezione curata di vini."
+---
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Da bere</p>
+    <h1>Menu</h1>
+    <p class="lead">Cocktail d'autore e una selezione curata di vini, da gustare al bancone o al tavolo.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Cocktail</h2>
+    {% include menu/cocktails.html menu=site.data.menu.cocktails %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Vini</h2>
+    {% include menu/wines.html menu=site.data.menu.vini %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="menu-note">I prezzi sono indicativi. Per allergeni e intolleranze rivolgiti al personale.</p>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+{% for group in include.menu %}
+<section class="menu-group">
+  <div class="menu-group-head">
+    <h3>{{ group.category }}</h3>
+    {% if group.note %}<p class="menu-note">{{ group.note }}</p>{% endif %}
+  </div>
+
+  <ul class="menu-items">
+    {% for item in group.items %}
+    <li class="menu-item">
+      <div class="menu-item-main">
+        <p class="menu-item-name">
+          {{ item.name }}
+          {% for tag in item.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+        </p>
+        {% if item.description %}<p class="menu-item-desc">{{ item.description }}</p>{% endif %}
+      </div>
+      <span class="menu-price">{{ item.price }}&nbsp;€</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
