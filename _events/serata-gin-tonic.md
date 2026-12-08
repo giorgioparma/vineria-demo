@@ -4,7 +4,7 @@ title: "Serata Gin & Tonic"
 date: 2027-01-24 20:00:00 +0100
 price: "25 €"
 summary: "Botaniche, toniche e tre gin da scoprire."
-image: /assets/img/photos/cocktail-negroni
+image: /assets/img/photos/cocktail-negroni-1200.webp
 sold_out: true
 ---
 

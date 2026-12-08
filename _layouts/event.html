@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% assign event_photo = page.image | remove: '-1200.webp' %}
 <article class="event-page">
   <div class="container">
     <p class="eyebrow">Evento</p>
@@ -17,7 +18,7 @@ layout: default
     {% if page.image %}
     <figure class="event-figure">
       {% include picture.html
-         src=page.image
+         src=event_photo
          alt=page.title
          sizes="(max-width: 46rem) 100vw, 46rem"
          loading="lazy" %}

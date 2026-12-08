@@ -13,9 +13,24 @@ description: >-
 lang: it
 timezone: Europe/Rome
 
+# SEO / social
+image: /assets/img/photos/hero-interior-1280.webp
+
+# Immagine social predefinita per tutte le pagine (le pagine possono sovrascriverla)
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/photos/hero-interior-1280.webp
+
 # Lasciare vuoti: la build CI li imposta da sola.
 url: ""
 baseurl: ""
+
+# Plugin
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 # Collezioni
 collections:

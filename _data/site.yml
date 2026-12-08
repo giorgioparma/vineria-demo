@@ -27,10 +27,19 @@ hours:
     time: "Chiuso"
   - day: "Martedì – Giovedì"
     time: "18:00 – 01:00"
+    schema_days: ["Tuesday", "Wednesday", "Thursday"]
+    opens: "18:00"
+    closes: "01:00"
   - day: "Venerdì – Sabato"
     time: "18:00 – 02:00"
+    schema_days: ["Friday", "Saturday"]
+    opens: "18:00"
+    closes: "02:00"
   - day: "Domenica"
     time: "18:00 – 24:00"
+    schema_days: ["Sunday"]
+    opens: "18:00"
+    closes: "00:00"
 
 socials:
   instagram: "https://www.instagram.com/vineria.notturna"

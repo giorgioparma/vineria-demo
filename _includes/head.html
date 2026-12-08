@@ -3,10 +3,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#15100f">
 
-  <title>{% if page.title and page.url != '/' %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ page.description | default: site.description | strip_newlines | strip }}">
+  {% seo %}
+  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+  {% include schema.html %}
   {% if page.map %}
   <link rel="stylesheet" href="{{ '/assets/lib/leaflet/leaflet.css' | relative_url }}">
   {% endif %}

@@ -17,9 +17,10 @@
     {% if include.event.summary %}<p class="event-summary">{{ include.event.summary }}</p>{% endif %}
   </div>
   {% if include.event.image %}
+  {% assign event_thumb = include.event.image | remove: '-1200.webp' %}
   <span class="event-thumb">
     {% include picture.html
-       src=include.event.image
+       src=event_thumb
        alt=""
        widths="240,480"
        sizes="96px"

@@ -1,0 +1,49 @@
+{%- assign s = site.data.site -%}
+{%- assign spec_count = 0 -%}
+{%- for h in s.hours -%}{%- if h.schema_days -%}{%- assign spec_count = spec_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign spec_printed = 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BarOrPub",
+  "name": {{ site.title | jsonify }},
+  "description": {{ site.description | strip_newlines | strip | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "image": {{ site.image | absolute_url | jsonify }},
+  "telephone": {{ s.contact.phone_link | jsonify }},
+  "email": {{ s.contact.email | jsonify }},
+  "priceRange": "€€",
+  "servesCuisine": ["Vini", "Cocktail"],
+  "acceptsReservations": "https://schema.org/True",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ s.contact.address.street | jsonify }},
+    "postalCode": {{ s.contact.address.zip | jsonify }},
+    "addressLocality": {{ s.contact.address.city | jsonify }},
+    "addressRegion": {{ s.contact.address.province | jsonify }},
+    "addressCountry": "IT"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": {{ s.contact.geo.lat }},
+    "longitude": {{ s.contact.geo.lng }}
+  },
+  "openingHoursSpecification": [
+    {%- for h in s.hours -%}
+      {%- if h.schema_days -%}
+        {%- assign spec_printed = spec_printed | plus: 1 -%}
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [{% for d in h.schema_days %}{{ d | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+          "opens": {{ h.opens | jsonify }},
+          "closes": {{ h.closes | jsonify }}
+        }{% if spec_printed < spec_count %},{% endif %}
+      {%- endif -%}
+    {%- endfor -%}
+  ],
+  "sameAs": [
+    {{ s.socials.instagram | jsonify }},
+    {{ s.socials.facebook | jsonify }}
+  ]
+}
+</script>
