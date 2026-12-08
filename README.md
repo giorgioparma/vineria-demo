@@ -38,11 +38,11 @@ Apri <http://localhost:4000>.
 | Colori e font | [`assets/css/main.css`](assets/css/main.css) (`:root`) |
 | Testi delle pagine | [`index.html`](index.html), [`menu.html`](menu.html), [`eventi.html`](eventi.html), [`contatti.html`](contatti.html) |
 
-La guida completa, passo per passo, è in **[GUIDA.md](GUIDA.md)**:
+La guida completa, passo per passo, è in **[DOCS.md](DOCS.md)**:
 
-- [Modificare il menu](GUIDA.md#menu) · [Eventi](GUIDA.md#eventi) · [Contatti e mappa](GUIDA.md#contatti-orari-e-mappa) · [Foto](GUIDA.md#foto)
-- [Colori e font](GUIDA.md#colori-font-e-layout) · [Pagine e testi](GUIDA.md#pagine-e-testi) · [SEO](GUIDA.md#seo-e-dati-strutturati)
-- [Pubblicare su GitHub Pages](GUIDA.md#pubblicazione-su-github-pages) · [Errori comuni](GUIDA.md#errori-comuni) · [Checklist pre-cliente](GUIDA.md#checklist-prima-di-mostrare-al-cliente)
+- [Modificare il menu](DOCS.md#menu) · [Eventi](DOCS.md#eventi) · [Contatti e mappa](DOCS.md#contatti-orari-e-mappa) · [Foto](DOCS.md#foto)
+- [Colori e font](DOCS.md#colori-font-e-layout) · [Pagine e testi](DOCS.md#pagine-e-testi) · [SEO](DOCS.md#seo-e-dati-strutturati)
+- [Pubblicare su GitHub Pages](DOCS.md#pubblicazione-su-github-pages) · [Errori comuni](DOCS.md#errori-comuni) · [Checklist pre-cliente](DOCS.md#checklist-prima-di-mostrare-al-cliente)
 
 ## Pubblicazione (in breve)
 
@@ -50,7 +50,7 @@ La guida completa, passo per passo, è in **[GUIDA.md](GUIDA.md)**:
 2. Rinomina il branch in `main` e fai push: la GitHub Action compila e pubblica da sola.
 3. Su GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-Dettagli e dominio personalizzato in [GUIDA.md → Pubblicazione](GUIDA.md#pubblicazione-su-github-pages).
+Dettagli e dominio personalizzato in [DOCS.md → Pubblicazione](DOCS.md#pubblicazione-su-github-pages).
 
 ## Licenza
 

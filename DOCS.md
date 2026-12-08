@@ -45,6 +45,7 @@ Punti chiave:
 │
 ├── _events/                 # un file .md per evento
 ├── _includes/               # pezzi riutilizzabili (head, header, footer, card, mappa, immagini, schema)
+│   └── icons/               # icone social in SVG (Instagram, WhatsApp)
 ├── _layouts/                # default.html e event.html
 ├── assets/
 │   ├── css/main.css         # tutti gli stili (palette in :root)
@@ -175,6 +176,7 @@ contact:
   phone: "+39 02 1234 5678"      # come viene mostrato
   phone_link: "+390212345678"    # per il link tel:
   whatsapp: "393331234567"       # solo cifre, con prefisso, senza +
+  whatsapp_message: "Ciao! Vorrei informazioni o prenotare un tavolo."
   email: "ciao@vineria-notturna.it"
   address:
     street: "Via Fittizia 12"
@@ -197,7 +199,8 @@ hours:
     closes: "01:00"
 ```
 
-- **WhatsApp**: solo cifre, prefisso internazionale, **senza `+`**. Il messaggio precompilato è in `contatti.html`.
+- **WhatsApp**: solo cifre, prefisso internazionale, **senza `+`**. Il messaggio precompilato è `whatsapp_message` e viene usato sia dall'icona nell'header sia dalla pagina Contatti.
+- **Icone header**: Instagram e WhatsApp nell'header leggono `socials.instagram` e `contact.whatsapp`; se un valore manca, l'icona corrispondente non viene mostrata. Gli SVG stanno in `_includes/icons/` (`instagram.svg`, `whatsapp.svg`) e vengono inclusi da `_includes/header.html` con `{% raw %}{% include icons/instagram.svg %}{% endraw %}`. Provengono da [Simple Icons](https://simpleicons.org/) (licenza CC0); i loghi restano marchi dei rispettivi proprietari.
 - **Telefono**: `phone` è il testo visibile, `phone_link` è il valore tecnico per `tel:`.
 - **Orari**: `day` e `time` sono il testo mostrato. `schema_days` (in inglese), `opens` e `closes` servono solo ai dati strutturati SEO: se cambi gli orari, aggiorna **entrambi**.
 - **Mappa**: le coordinate `geo.lat` / `geo.lng` sono usate da Leaflet e dal link "Apri la mappa su OpenStreetMap".
@@ -391,3 +394,5 @@ La Action usa `actions/configure-pages` per ricavare `url` e `baseurl` corretti,
 Il codice è distribuito con licenza **MIT** (vedi [`LICENSE`](LICENSE)).
 
 Nome, contatti, indirizzo e immagini sono **contenuti dimostrativi**: la licenza riguarda il codice, non un'identità di marca reale. Sostituiscili prima di utilizzare il sito per un'attività vera.
+
+Le icone social in `_includes/icons/` provengono da **Simple Icons** e sono distribuite con licenza **CC0 1.0**; i marchi Instagram e WhatsApp appartengono ai rispettivi proprietari.

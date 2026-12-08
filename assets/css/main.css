@@ -217,6 +217,45 @@ p {
   color: var(--accent);
 }
 
+/* Icone social nell'header */
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-btn:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+@media (min-width: 40.0625rem) {
+  .site-nav {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .header-tools {
+    order: 3;
+  }
+}
+
 /* Hero */
 .hero {
   padding-block: clamp(4rem, 10vw, 8rem);
@@ -358,6 +397,7 @@ p {
   display: grid;
   gap: var(--s3);
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  max-width: 46rem;
 }
 
 .info-card {
@@ -539,8 +579,17 @@ p {
 @media (max-width: 40rem) {
   .header-inner {
     flex-wrap: wrap;
+    column-gap: 0.5rem;
     row-gap: 0.25rem;
     padding-block: 0.6rem;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+  }
+
+  .header-tools {
+    gap: 0;
   }
 
   .site-nav {

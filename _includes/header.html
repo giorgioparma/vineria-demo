@@ -5,6 +5,21 @@
       <span class="brand-name">{{ site.title }}</span>
     </a>
 
+    <div class="header-tools">
+      {% if site.data.site.socials.instagram %}
+      <a class="icon-btn" href="{{ site.data.site.socials.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        {% include icons/instagram.svg %}
+      </a>
+      {% endif %}
+
+      {% if site.data.site.contact.whatsapp %}
+      {% assign wa_text = site.data.site.contact.whatsapp_message | default: "Ciao!" %}
+      <a class="icon-btn" href="https://wa.me/{{ site.data.site.contact.whatsapp }}?text={{ wa_text | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp" title="WhatsApp">
+        {% include icons/whatsapp.svg %}
+      </a>
+      {% endif %}
+    </div>
+
     {% if site.data.navigation %}
     <nav class="site-nav" aria-label="Navigazione principale">
       <ul>

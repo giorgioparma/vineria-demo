@@ -16,7 +16,7 @@ map: true
 <section class="section">
   <div class="container contact-grid">
     <div class="contact-actions">
-      {% assign wa_text = "Ciao! Vorrei informazioni o prenotare un tavolo." %}
+      {% assign wa_text = site.data.site.contact.whatsapp_message | default: "Ciao!" %}
       <a class="btn btn--block"
          href="https://wa.me/{{ site.data.site.contact.whatsapp }}?text={{ wa_text | url_encode | replace: '+', '%20' }}"
          target="_blank" rel="noopener">Scrivici su WhatsApp</a>

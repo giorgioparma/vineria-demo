@@ -10,6 +10,7 @@ contact:
   phone: "+39 02 1234 5678"
   phone_link: "+390212345678"
   whatsapp: "393331234567"          # solo cifre, con prefisso internazionale
+  whatsapp_message: "Ciao! Vorrei informazioni o prenotare un tavolo."
   email: "ciao@vineria-notturna.it"
   address:
     street: "Via Fittizia 12"
